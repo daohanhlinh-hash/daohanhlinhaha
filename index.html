@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepCheck ULIS — Kiểm trước, tin sau</title>
+<meta name="description" content="Dự án Nhóm 61 – ULIS: Deepfake và khủng hoảng niềm tin. Kiến thức, video, thử thách nhận diện, cảnh báo lừa đảo và hướng dẫn trình báo.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#home" class="brand" aria-label="DeepCheck ULIS – về trang chủ">
+    <img src="logo.svg" alt="" class="brand-logo" width="64" height="64">
+    <span class="brand-text">
+      <span class="brand-name">DEEP<b>CHECK</b> ULIS</span>
+      <span class="brand-slogan">Kiểm trước <i>·</i> Tin sau</span>
+    </span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Mở menu"><span></span><span></span><span></span></button>
+  <nav id="nav" class="nav">
+    <a href="#home">Trang chủ</a>
+    <a href="#about">Giới thiệu</a>
+    <a href="#learn">Kiến thức</a>
+    <a href="#video">Video</a>
+    <a href="#challenge">Thử thách</a>
+    <a href="#alerts">Cảnh báo</a>
+    <a href="#report">Trình báo</a>
+    <a href="#feedback">Phản hồi</a>
+    <a href="#contact" class="nav-cta">Liên hệ</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= TRANG CHỦ ================= -->
+<section class="view" id="home" data-title="Trang chủ">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="tag mono reveal">Dự án Nhóm 61 · ĐH Ngoại ngữ – ĐHQGHN</p>
+      <h1 class="reveal">Trong tương lai,<br>chúng ta còn tin vào <span class="glitch" data-text="những gì mình thấy?">những gì mình thấy?</span></h1>
+      <p class="lead reveal">Deepfake có thể giả khuôn mặt, giọng nói và cả người thân của bạn. DeepCheck giúp bạn <strong>nhận diện, kiểm chứng và trình báo</strong> trước khi quá muộn.</p>
+      <div class="hero-actions reveal">
+        <a href="#challenge" class="btn btn-primary">Thử phân biệt thật – giả →</a>
+        <a href="#learn" class="btn btn-ghost">Tìm hiểu Deepfake</a>
+      </div>
+    </div>
+    <div class="scanner reveal" aria-label="Minh hoạ: khuôn mặt đang được quét, một nửa là ảnh thật, một nửa bị AI làm giả">
+      <div class="scanner-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/GAN_deepfake_white_girl.jpg" alt="Khuôn mặt do AI (GAN) tạo ra – người này không có thật" class="scan-img">
+        <div class="pixel-half" aria-hidden="true"></div>
+        <div class="scan-line" aria-hidden="true"></div>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="scan-hud mono" aria-hidden="true">
+          <span>ANALYZING<em class="dots"></em></span>
+          <span class="hud-score">AI-GENERATED: <b data-hud>0</b>%</span>
+        </div>
+      </div>
+      <p class="caption mono">↑ Người phụ nữ này <b>không tồn tại</b>. Khuôn mặt được AI tạo ra.</p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track mono">
+      <span>DỪNG LẠI</span><i>✕</i><span>TÁCH KÊNH</span><i>✕</i><span>XÁC MINH</span><i>✕</i><span>KIỂM TRƯỚC – TIN SAU</span><i>✕</i>
+      <span>DỪNG LẠI</span><i>✕</i><span>TÁCH KÊNH</span><i>✕</i><span>XÁC MINH</span><i>✕</i><span>KIỂM TRƯỚC – TIN SAU</span><i>✕</i>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sec-title reveal">Con số <em>đáng lo</em></h2>
+    <div class="stats">
+      <div class="stat reveal"><b class="num" data-count="62">0</b><span>%</span><p>tổ chức gặp sự cố liên quan đến deepfake trong 12 tháng<small>Gartner 2025, theo Ucar (2025)</small></p></div>
+      <div class="stat reveal"><b class="num" data-count="35">0</b><span>%</span><p>người được hỏi từng gặp deepfake kết hợp thao túng tâm lý qua cuộc gọi video<small>Gartner 2025</small></p></div>
+      <div class="stat reveal"><b class="num" data-count="200">0</b><span>tr USD</span><p>thiệt hại toàn cầu do lừa đảo deepfake chỉ trong quý I/2025<small>Hiệp hội An ninh mạng Quốc gia (Hiền Minh, 2026)</small></p></div>
+      <div class="stat reveal"><b class="num" data-count="5">0</b><span>phút</span><p>lại có một vụ tấn công deepfake xảy ra<small>Hiền Minh, 2026</small></p></div>
+    </div>
+
+    <h2 class="sec-title reveal">Bạn muốn <em>bắt đầu</em> từ đâu?</h2>
+    <div class="tiles">
+      <a href="#learn" class="tile tilt reveal"><span class="tile-n mono">01</span><h3>Kiến thức</h3><p>Deepfake là gì, hoạt động ra sao và 6 dấu hiệu nhận biết.</p><span class="tile-go">→</span></a>
+      <a href="#video" class="tile tilt reveal"><span class="tile-n mono">02</span><h3>Video</h3><p>Phóng sự VTV24 về những vụ lừa đảo bằng deepfake có thật.</p><span class="tile-go">→</span></a>
+      <a href="#challenge" class="tile tilt reveal"><span class="tile-n mono">03</span><h3>Thử thách</h3><p>Ảnh nào thật, ảnh nào AI? Cùng 5 câu trắc nghiệm nhanh.</p><span class="tile-go">→</span></a>
+      <a href="#alerts" class="tile tilt reveal"><span class="tile-n mono">04</span><h3>Cảnh báo</h3><p>Các chiêu lừa mới và nơi bạn chia sẻ trải nghiệm của mình.</p><span class="tile-go">→</span></a>
+      <a href="#report" class="tile tilt reveal"><span class="tile-n mono">05</span><h3>Trình báo</h3><p>Lưu bằng chứng, bảo vệ tài khoản, gọi đúng nơi.</p><span class="tile-go">→</span></a>
+      <a href="#feedback" class="tile tilt reveal"><span class="tile-n mono">06</span><h3>Phản hồi</h3><p>Người dùng nói gì sau khi dùng DeepCheck.</p><span class="tile-go">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIỚI THIỆU ================= -->
+<section class="view" id="about" data-title="Giới thiệu" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">About us</p>
+    <h2 class="page-title reveal">Chúng mình là <em>Nhóm 61</em></h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="lead">Bảy sinh viên Trường Đại học Ngoại ngữ – ĐHQG Hà Nội, cùng một câu hỏi: <strong>khi AI có thể làm giả mọi thứ, ta còn tin vào điều gì?</strong></p>
+        <p>Deepfake lan rộng vì AI tạo sinh phát triển thần tốc, công cụ giả mạo dễ tiếp cận và người dùng còn thiếu kỹ năng kiểm chứng. Nhóm chọn giải quyết nguyên nhân thứ ba: <strong>nâng cao nhận thức và kỹ năng nhận diện deepfake</strong> cho người dùng mạng xã hội, qua kiến thức, hướng dẫn và tình huống mô phỏng.</p>
+        <ul class="goals">
+          <li><b>Phổ cập</b> kiến thức về AI và Deepfake qua bài viết, video, hình ảnh và trắc nghiệm.</li>
+          <li><b>Kết nối</b> cộng đồng cảnh báo chiêu lừa mới.</li>
+          <li><b>Hỗ trợ</b> lưu bằng chứng, bảo mật và trình báo đúng nơi.</li>
+        </ul>
+      </div>
+      <figure class="photo reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/A_group_of_female_students_looking_on_a_laptop_01.jpg/1280px-A_group_of_female_students_looking_on_a_laptop_01.jpg" alt="Nhóm sinh viên cùng xem trên máy tính xách tay" loading="lazy">
+        <figcaption class="mono">Học cùng nhau, kiểm chứng cùng nhau.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-title reveal">Thành viên</h3>
+    <div class="members">
+      <div class="member reveal"><span class="avatar">HL</span><b>Đào Hạnh Linh</b><small>Trưởng nhóm · Liên lạc</small></div>
+      <div class="member reveal"><span class="avatar">HL</span><b>Đoàn Hương Linh</b><small>Nội dung</small></div>
+      <div class="member reveal"><span class="avatar">KL</span><b>Đỗ Khánh Linh</b><small>Nghiên cứu</small></div>
+      <div class="member reveal"><span class="avatar">KL</span><b>Đồng Thị Khánh Linh</b><small>Khảo sát</small></div>
+      <div class="member reveal"><span class="avatar">NL</span><b>Hà Thị Ngọc Linh</b><small>Thiết kế</small></div>
+      <div class="member reveal"><span class="avatar">HL</span><b>Hoàng Hoài Linh</b><small>Video</small></div>
+      <div class="member reveal"><span class="avatar">PL</span><b>Hoàng Phương Linh</b><small>Truyền thông</small></div>
+    </div>
+
+    <h3 class="sub-title reveal">Hành trình dự án <small class="mono">18/9 → 15/12/2026 · 88 ngày</small></h3>
+    <ol class="timeline">
+      <li class="reveal"><time class="mono">18/9</time><p>Lập đề xuất, xác định mục tiêu, đối tượng, phạm vi</p></li>
+      <li class="reveal"><time class="mono">28/9</time><p>Nghiên cứu deepfake: công nghệ, vụ việc thực tế, tác động đến niềm tin</p></li>
+      <li class="reveal"><time class="mono">12/10</time><p>Khảo sát, phỏng vấn sinh viên, giảng viên, chuyên gia công nghệ</p></li>
+      <li class="reveal"><time class="mono">3/11</time><p>Thiết kế infographic, poster, video so sánh thật – deepfake</p></li>
+      <li class="reveal"><time class="mono">17/11</time><p>Ra mắt landing page DeepCheck ULIS</p></li>
+      <li class="reveal"><time class="mono">23/11</time><p>Lan toả trên mạng xã hội, Cổng thông tin ĐHQGHN, ULIS TV</p></li>
+      <li class="reveal"><time class="mono">15/12</time><p>Tổng kết, báo cáo, quyết toán</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= KIẾN THỨC ================= -->
+<section class="view" id="learn" data-title="Kiến thức" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Kiến thức nền</p>
+    <h2 class="page-title reveal">Deepfake là <em>gì?</em></h2>
+    <div class="learn-intro">
+      <p class="lead reveal"><strong>Deepfake</strong> (deep learning + fake) là hình ảnh, video hoặc giọng nói do AI tạo ra hoặc chỉnh sửa để trông như thật. Kẻ xấu chỉ cần vài tấm ảnh, vài giây giọng nói lấy từ mạng xã hội là có thể "đóng vai" bạn.</p>
+      <figure class="photo reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/DigiDoug_DeepFake_at_TED2019.jpg/1280px-DigiDoug_DeepFake_at_TED2019.jpg" alt="Bản sao kỹ thuật số của một người trình diễn trên sân khấu TED 2019" loading="lazy">
+        <figcaption class="mono">"DigiDoug" – bản sao số điều khiển theo thời gian thực, TED 2019.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-title reveal">Deepfake được tạo ra như thế nào?</h3>
+    <div class="steps">
+      <div class="step reveal"><span class="mono">1</span><h4>Thu thập</h4><p>Ảnh, video, giọng nói công khai trên Facebook, TikTok, Zalo…</p></div>
+      <div class="step reveal"><span class="mono">2</span><h4>Huấn luyện</h4><p>AI học đặc điểm khuôn mặt, khẩu hình, giọng nói của "nạn nhân".</p></div>
+      <div class="step reveal"><span class="mono">3</span><h4>Tạo giả</h4><p>Ghép mặt, nhái giọng, dựng video hoặc gọi video trực tiếp.</p></div>
+      <div class="step reveal"><span class="mono">4</span><h4>Lừa đảo</h4><p>Gọi vay tiền, mạo danh công an, quảng cáo đầu tư, bôi nhọ danh dự.</p></div>
+    </div>
+
+    <h3 class="sub-title reveal">6 dấu hiệu nhận biết video giả</h3>
+    <div class="signs">
+      <div class="sign reveal"><span class="ico">👄</span><h4>Khẩu hình lệch</h4><p>Môi không khớp với lời nói, nhất là các âm b, m, p.</p></div>
+      <div class="sign reveal"><span class="ico">👁️</span><h4>Ít chớp mắt</h4><p>Ánh mắt đờ, chớp mắt bất thường hoặc gần như không chớp.</p></div>
+      <div class="sign reveal"><span class="ico">🌫️</span><h4>Viền mờ</h4><p>Mép tóc, cằm, tai bị nhoè khi người trong video quay đầu.</p></div>
+      <div class="sign reveal"><span class="ico">💡</span><h4>Ánh sáng sai</h4><p>Bóng đổ, màu da không khớp với môi trường xung quanh.</p></div>
+      <div class="sign reveal"><span class="ico">🤖</span><h4>Giọng máy móc</h4><p>Đều đều, thiếu cảm xúc, ngắt nghỉ lạ, tạp âm bị cắt.</p></div>
+      <div class="sign reveal"><span class="ico">⏱️</span><h4>Gọi chớp nhoáng</h4><p>Cuộc gọi rất ngắn, "mạng yếu", vội vàng đòi chuyển tiền.</p></div>
+    </div>
+
+    <div class="rule reveal">
+      <h3>Nguyên tắc vàng</h3>
+      <div class="rule-steps">
+        <div><b>DỪNG LẠI</b><p>Không hành động khi bị hối thúc.</p></div>
+        <div><b>TÁCH KÊNH</b><p>Gọi lại bằng số điện thoại thật bạn đã lưu.</p></div>
+        <div><b>XÁC MINH</b><p>Hỏi câu chỉ người thật mới biết.</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">Công cụ hỗ trợ kiểm chứng</h3>
+    <div class="tools">
+      <a class="tool reveal" href="https://lens.google/" target="_blank" rel="noopener"><b>Google Lens</b><p>Tìm nguồn gốc ảnh, phát hiện ảnh bị cắt ghép, dùng lại.</p></a>
+      <a class="tool reveal" href="https://tineye.com/" target="_blank" rel="noopener"><b>TinEye</b><p>Tra ngược ảnh, xem ảnh xuất hiện lần đầu khi nào.</p></a>
+      <a class="tool reveal" href="https://www.invid-project.eu/tools-and-services/invid-verification-plugin/" target="_blank" rel="noopener"><b>InVID – WeVerify</b><p>Tách khung hình, kiểm tra metadata video.</p></a>
+      <a class="tool reveal" href="https://hivemoderation.com/ai-generated-content-detection" target="_blank" rel="noopener"><b>Hive AI Detector</b><p>Ước lượng khả năng ảnh/video do AI tạo ra.</p></a>
+      <a class="tool reveal" href="https://tinnhiemmang.vn/" target="_blank" rel="noopener"><b>Tín Nhiệm Mạng</b><p>Tra cứu website, số tài khoản, số điện thoại lừa đảo.</p></a>
+    </div>
+    <p class="note mono reveal">Lưu ý: công cụ phát hiện AI chỉ mang tính tham khảo, không thay thế được việc xác minh trực tiếp.</p>
+  </div>
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section class="view" id="video" data-title="Video" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Xem để nhận ra</p>
+    <h2 class="page-title reveal">Video <em>cảnh báo</em></h2>
+    <div class="video-main reveal">
+      <button class="yt" data-id="Rxa-YA-caXc" aria-label="Phát video: Deepfake giả như thật, làm sao để không bị lừa? – VTV24">
+        <img src="https://i.ytimg.com/vi/Rxa-YA-caXc/maxresdefault.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+      <div>
+        <h3>Deepfake giả như thật, làm sao để không bị lừa?</h3>
+        <p class="mono">VTV24 · 11:04</p>
+        <p>Phóng sự về cách kẻ gian dùng deepfake để gọi video giả người quen vay tiền, và những bước người dùng cần làm để tự bảo vệ.</p>
+      </div>
+    </div>
+    <div class="video-row">
+      <div class="video-card reveal">
+        <button class="yt" data-id="xWfoJaYqFdI" aria-label="Phát video: Deepfake AI: Cảnh giác khi kẻ lừa đảo nguỵ trang hoàn hảo – VTV24">
+          <img src="https://i.ytimg.com/vi/xWfoJaYqFdI/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <h4>Deepfake AI: Cảnh giác khi kẻ lừa đảo nguỵ trang hoàn hảo</h4><p class="mono">VTV24 · 7:44</p>
+      </div>
+      <div class="video-card reveal">
+        <button class="yt" data-id="ZmdiWwFqHt8" aria-label="Phát video: Lật mặt kẻ giả mạo sử dụng công nghệ Deepfake – VTV24">
+          <img src="https://i.ytimg.com/vi/ZmdiWwFqHt8/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <h4>Điểm tuần: Lật mặt kẻ giả mạo sử dụng công nghệ Deepfake</h4><p class="mono">VTV24 · 12:25</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">Thư viện hình ảnh: những cú lừa nổi tiếng</h3>
+    <div class="gallery">
+      <figure class="g reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Pope_Francis_in_puffy_winter_jacket.jpg" alt="Ảnh AI: Giáo hoàng mặc áo phao trắng" loading="lazy"><figcaption><span class="badge fake">AI</span> "Giáo hoàng mặc áo phao" – lan truyền toàn cầu năm 2023.</figcaption></figure>
+      <figure class="g reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/AI-generated_deepfake_hoax_image_of_the_Hollywood_sign_during_the_2025_California_wildfires.jpg" alt="Ảnh AI giả cảnh biển Hollywood bốc cháy" loading="lazy"><figcaption><span class="badge fake">AI</span> Biển Hollywood "bốc cháy" – tin giả trong vụ cháy rừng California 2025.</figcaption></figure>
+      <figure class="g reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Demonstration_of_facial_recognition_software.jpg/1280px-Demonstration_of_facial_recognition_software.jpg" alt="Trình diễn phần mềm nhận diện khuôn mặt" loading="lazy"><figcaption><span class="badge real">THẬT</span> Phần mềm nhận diện khuôn mặt – thứ deepfake tìm cách đánh lừa.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THỬ THÁCH ================= -->
+<section class="view" id="challenge" data-title="Thử thách" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Tình huống mô phỏng</p>
+    <h2 class="page-title reveal">Thật hay <em>giả?</em></h2>
+    <p class="lead reveal">Nhìn kỹ từng bức ảnh và chọn. Sau đó làm 5 câu trắc nghiệm để kiểm tra "kháng thể số" của bạn.</p>
+
+    <div class="rf" data-rf>
+      <div class="rf-card reveal">
+        <div class="rf-img"><img alt="Ảnh thử thách" data-rf-img></div>
+        <div class="rf-side">
+          <p class="mono rf-count" data-rf-count>Ảnh 1/5</p>
+          <p class="rf-q">Bức ảnh này là thật hay do AI tạo ra?</p>
+          <div class="rf-btns">
+            <button class="btn btn-real" data-guess="real">✓ Ảnh thật</button>
+            <button class="btn btn-fake" data-guess="fake">✕ AI tạo ra</button>
+          </div>
+          <p class="rf-result" data-rf-result aria-live="polite"></p>
+          <button class="btn btn-ghost" data-rf-next hidden>Ảnh tiếp →</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">Trắc nghiệm nhanh</h3>
+    <form class="quiz reveal" data-quiz>
+      <div data-quiz-body></div>
+      <button class="btn btn-primary" type="submit">Chấm điểm</button>
+      <p class="quiz-score" data-quiz-score aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CẢNH BÁO ================= -->
+<section class="view" id="alerts" data-title="Cảnh báo" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Chia sẻ &amp; cảnh báo</p>
+    <h2 class="page-title reveal">Chiêu lừa <em>đang lan</em></h2>
+    <div class="alerts">
+      <article class="alert reveal"><span class="level hi mono">NGUY HIỂM</span><h4>"Con bị tai nạn, chuyển tiền gấp"</h4><p>Video call giả người thân, hình mờ, nói vài câu rồi tắt, nhắn số tài khoản lạ. <b>Gọi lại số thật trước khi chuyển.</b></p></article>
+      <article class="alert reveal"><span class="level hi mono">NGUY HIỂM</span><h4>Giả công an, luật sư "thu hồi tiền mất"</h4><p>Mạo danh cơ quan chức năng hứa lấy lại tiền đã bị lừa, rồi đòi "phí hồ sơ". <b>Công an không làm việc qua video call.</b></p></article>
+      <article class="alert reveal"><span class="level md mono">CAO</span><h4>Người nổi tiếng quảng cáo đầu tư</h4><p>Video ghép mặt nghệ sĩ, MC, logo đài truyền hình mời đầu tư, cờ bạc. <b>Kiểm tra trang chính thức.</b></p></article>
+      <article class="alert reveal"><span class="level md mono">CAO</span><h4>"Sếp" gọi yêu cầu chuyển khoản</h4><p>Giả giọng, mặt CEO yêu cầu nhân viên chuyển tiền khẩn. <b>Luôn xác nhận qua kênh nội bộ.</b></p></article>
+      <article class="alert reveal"><span class="level lo mono">CẦN BIẾT</span><h4>Thu thập ảnh, giọng nói của bạn</h4><p>Ảnh, video công khai và cuộc gọi "nhầm số" có thể là nguyên liệu tạo deepfake. <b>Hạn chế công khai.</b></p></article>
+      <article class="alert reveal"><span class="level lo mono">CẦN BIẾT</span><h4>Vượt xác thực sinh trắc học</h4><p>Khuôn mặt, giọng nói giả dùng để mở tài khoản ngân hàng. <b>Bật xác thực nhiều lớp.</b></p></article>
+    </div>
+
+    <div class="share reveal">
+      <div>
+        <h3>Bạn từng gặp deepfake?</h3>
+        <p>Chia sẻ để cảnh báo cộng đồng. Đừng gửi mật khẩu, mã OTP hay số tài khoản của bạn.</p>
+      </div>
+      <form class="form" data-mail="Chia sẻ trải nghiệm deepfake">
+        <label>Tên hiển thị<input name="Tên" placeholder="Có thể để ẩn danh"></label>
+        <label>Hình thức lừa đảo
+          <select name="Hình thức"><option>Gọi video giả người thân</option><option>Mạo danh công an / luật sư</option><option>Quảng cáo đầu tư giả</option><option>Giả giọng lãnh đạo</option><option>Khác</option></select>
+        </label>
+        <label>Câu chuyện của bạn<textarea name="Nội dung" rows="4" required placeholder="Chuyện gì đã xảy ra? Bạn nhận ra bằng cách nào?"></textarea></label>
+        <button class="btn btn-primary">Gửi chia sẻ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRÌNH BÁO ================= -->
+<section class="view" id="report" data-title="Trình báo" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Phản ánh &amp; trình báo</p>
+    <h2 class="page-title reveal">Nghi bị lừa? <em>Làm ngay.</em></h2>
+    <ol class="checklist">
+      <li class="reveal"><b>Ngừng liên lạc &amp; không chuyển thêm tiền</b><p>Không trả lời, không bấm link, không cung cấp OTP.</p></li>
+      <li class="reveal"><b>Lưu giữ bằng chứng</b><p>Chụp màn hình tin nhắn, ghi âm/ghi màn hình cuộc gọi, lưu số điện thoại, đường link, số tài khoản nhận tiền, thời gian giao dịch.</p></li>
+      <li class="reveal"><b>Gọi ngân hàng để phong toả</b><p>Gọi tổng đài ngân hàng của bạn ngay để khoá tài khoản, tra soát giao dịch.</p></li>
+      <li class="reveal"><b>Bảo vệ tài khoản</b><p>Đổi mật khẩu, bật xác thực 2 lớp, báo cho người thân về tài khoản bị giả mạo.</p></li>
+      <li class="reveal"><b>Trình báo cơ quan chức năng</b><p>Đến công an xã/phường gần nhất kèm toàn bộ bằng chứng.</p></li>
+    </ol>
+    <div class="hotlines">
+      <a class="hot reveal" href="tel:113"><b class="mono">113</b><span>Cảnh sát khẩn cấp</span></a>
+      <a class="hot reveal" href="https://canhbao.khonggianmang.vn/" target="_blank" rel="noopener"><b class="mono">canhbao.khonggianmang.vn</b><span>Phản ánh lừa đảo trực tuyến</span></a>
+      <a class="hot reveal" href="https://tinnhiemmang.vn/" target="_blank" rel="noopener"><b class="mono">tinnhiemmang.vn</b><span>Tra cứu &amp; báo cáo website lừa đảo</span></a>
+      <div class="hot reveal"><b class="mono">VNeID</b><span>Mục "Tố giác tội phạm" trên ứng dụng</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHẢN HỒI ================= -->
+<section class="view" id="feedback" data-title="Phản hồi" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Người dùng nói gì</p>
+    <h2 class="page-title reveal">Phản hồi <em>từ cộng đồng</em></h2>
+    <div class="quotes">
+      <blockquote class="quote reveal"><div class="stars" aria-label="5 sao">★★★★★</div><p>"Nhờ phần 6 dấu hiệu mà mình phát hiện cuộc gọi video 'mẹ' vay tiền là giả: hình mờ, chẳng chớp mắt. Mình gọi lại số của mẹ và đúng là mẹ không gọi."</p><footer><span class="avatar sm">MA</span><b>Minh Anh</b><small>Sinh viên năm 2, ULIS</small></footer></blockquote>
+      <blockquote class="quote reveal"><div class="stars" aria-label="5 sao">★★★★★</div><p>"Phần thử thách thật – giả cực cuốn, mình đoán sai 3/5 ảnh. Từ đó mình không còn tin ngay vào ảnh 'nóng' trên mạng nữa."</p><footer><span class="avatar sm">ĐK</span><b>Đức Khang</b><small>Sinh viên năm 1</small></footer></blockquote>
+      <blockquote class="quote reveal"><div class="stars" aria-label="4 sao">★★★★☆</div><p>"Tôi gửi trang này cho phụ huynh lớp mình. Hướng dẫn trình báo rõ ràng, có cả các đường dây nóng, rất dễ làm theo."</p><footer><span class="avatar sm">TH</span><b>Cô Thu Hà</b><small>Giảng viên</small></footer></blockquote>
+      <blockquote class="quote reveal"><div class="stars" aria-label="5 sao">★★★★★</div><p>"Video VTV24 và mục cảnh báo giúp bố mẹ mình hiểu vì sao không nên đăng quá nhiều ảnh, video công khai."</p><footer><span class="avatar sm">PT</span><b>Phương Thảo</b><small>Người dùng Facebook</small></footer></blockquote>
+    </div>
+
+    <div class="share reveal">
+      <div><h3>Gửi nhận xét của bạn</h3><p>Góp ý giúp DeepCheck ngày càng hữu ích hơn.</p></div>
+      <form class="form" data-mail="Phản hồi về DeepCheck ULIS">
+        <label>Họ tên<input name="Họ tên" required></label>
+        <label>Đánh giá
+          <select name="Đánh giá"><option>★★★★★ Rất hữu ích</option><option>★★★★ Hữu ích</option><option>★★★ Bình thường</option><option>★★ Cần cải thiện</option></select>
+        </label>
+        <label>Nhận xét<textarea name="Nhận xét" rows="3" required></textarea></label>
+        <button class="btn btn-primary">Gửi phản hồi</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIÊN HỆ ================= -->
+<section class="view" id="contact" data-title="Liên hệ" hidden>
+  <div class="wrap">
+    <p class="tag mono reveal">Liên hệ</p>
+    <h2 class="page-title reveal">Nói chuyện <em>với chúng mình</em></h2>
+    <div class="contacts">
+      <a class="ct reveal" href="https://maps.google.com/?q=Trường+Đại+học+Ngoại+ngữ+ĐHQGHN,+2+Phạm+Văn+Đồng,+Cầu+Giấy,+Hà+Nội" target="_blank" rel="noopener"><span class="ico">📍</span><b>Địa chỉ</b><p>Trường ĐH Ngoại ngữ – ĐHQGHN<br>Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</p></a>
+      <a class="ct reveal" href="tel:0855788454"><span class="ico">📞</span><b>Điện thoại</b><p>0855 788 454<br>Đào Hạnh Linh (trưởng nhóm)</p></a>
+      <a class="ct reveal" href="mailto:daohanhlinh@gmail.com"><span class="ico">✉️</span><b>Email</b><p>daohanhlinh@gmail.com</p></a>
+      <a class="ct reveal" href="https://zalo.me/0855788454" target="_blank" rel="noopener"><span class="ico">💬</span><b>Zalo</b><p>Nhắn tin qua Zalo<br>0855 788 454</p></a>
+    </div>
+    <div class="contact-grid">
+      <iframe class="map reveal" title="Bản đồ Trường Đại học Ngoại ngữ – ĐHQGHN" loading="lazy" src="https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ngo%E1%BA%A1i%20ng%E1%BB%AF%20%C4%90HQGHN&z=16&output=embed"></iframe>
+      <form class="form reveal" data-mail="Liên hệ DeepCheck ULIS">
+        <h3>Hộp thư liên hệ</h3>
+        <label>Họ tên<input name="Họ tên" required></label>
+        <label>Email của bạn<input name="Email" type="email" required></label>
+        <label>Lời nhắn<textarea name="Lời nhắn" rows="4" required></textarea></label>
+        <button class="btn btn-primary">Gửi lời nhắn</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <img src="logo.svg" alt="" width="44" height="44">
+    <div><b>DEEPCHECK ULIS</b><span>Kiểm trước · Tin sau</span></div>
+  </div>
+  <p>Dự án "Deepfake và khủng hoảng niềm tin" · Nhóm 61 · Trường Đại học Ngoại ngữ – ĐHQG Hà Nội · 2026</p>
+  <p class="credits mono">Ảnh: Wikimedia Commons (Public domain, CC0, CC BY 2.0, CC BY-SA). Bấm vào tên file trên Commons để xem tác giả. Video: VTV24 qua YouTube.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
