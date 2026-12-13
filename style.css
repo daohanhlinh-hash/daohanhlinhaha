@@ -298,3 +298,10 @@ a.hot:hover{background:rgba(255,90,78,.18)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* sửa theo góp ý: tiêu đề đầy đủ + ảnh thành viên */
+.h1-kicker{display:block;font-size:.5em;line-height:1.15;color:var(--coral);letter-spacing:-.01em;margin-bottom:.3em}
+.photo-av{width:120px;height:120px;object-fit:cover;object-position:center 25%;padding:3px;border-radius:50%;transition:transform .4s var(--ease)}
+.member:hover .photo-av{transform:scale(1.06)}
+.members{display:flex;flex-wrap:wrap;justify-content:center}
+.member{flex:0 1 210px}
