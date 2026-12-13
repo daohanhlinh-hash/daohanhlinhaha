@@ -7,7 +7,7 @@ Trang tĩnh (HTML/CSS/JS thuần), không cần cài đặt gì.
 ## Xem trên mạng (GitHub Pages, miễn phí, không giới hạn thời gian)
 1. Vào repo → **Settings** → **Pages**.
 2. *Source*: **Deploy from a branch** → Branch **main**, thư mục **/ (root)** → **Save**.
-3. Sau 1–2 phút trang có tại: `https://hvu2104.github.io/Dao-Hanh-Linh/`
+3. Sau 1–2 phút trang có tại: `https://daohanhlinh-hash.github.io/daohanhlinhaha/`
 
 ## Các mục
 Trang chủ · Giới thiệu (thành viên) · Kiến thức · Video · Thử thách (thật/giả + trắc nghiệm) · Cảnh báo & chia sẻ · Trình báo · Phản hồi · Liên hệ
